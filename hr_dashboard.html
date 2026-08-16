@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HR Dashboard | IntelliPerform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">AI</div>
+
+            <h2>IntelliPerform</h2>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            <a class="sidebar-link active"
+               href="{{ url_for('hr_dashboard') }}">
+
+                <span>🏠</span>
+                <span>HR Dashboard</span>
+
+            </a>
+
+            <a class="sidebar-link"
+               href="#employees">
+
+                <span>👥</span>
+                <span>Employees</span>
+
+            </a>
+
+            <a class="sidebar-link"
+               href="{{ url_for('chatbot_page') }}">
+
+                <span>🤖</span>
+                <span>AI Assistant</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <a class="sidebar-link logout"
+               href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h3>HR Analytics Dashboard</h3>
+
+                <span>
+                    Employee performance overview
+                </span>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    HR
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ session["name"] }}
+                    </strong>
+
+                    <span>
+                        Human Resources
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+
+            <div class="welcome-box">
+
+                <h1>
+                    Welcome back, {{ session["name"] }} 👋
+                </h1>
+
+                <p>
+                    Monitor workforce performance and identify
+                    opportunities for improvement.
+                </p>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Total Employees</p>
+
+                            <h2>
+                                {{ total_employees }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            👥
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Average Score</p>
+
+                            <h2>
+                                {{ average_score }}%
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            📊
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Top Performers</p>
+
+                            <h2>
+                                {{ top_performers }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🏆
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>Needs Attention</p>
+
+                            <h2>
+                                {{ needs_improvement }}
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            ⚠️
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPLOYEES -->
+
+            <div class="table-card" id="employees">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Employee Performance
+                        </h3>
+
+                        <span>
+                            Review individual performance
+                        </span>
+
+                    </div>
+
+                    <input
+                        id="employeeSearch"
+                        class="search-box"
+                        type="text"
+                        placeholder="🔍 Search employee..."
+                    >
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Employee</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Score</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody id="employeeTable">
+
+                        {% for employee in employees %}
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+                                    {{ employee["name"] }}
+                                </strong>
+
+                            </td>
+
+                            <td>
+                                {{ employee["email"] }}
+                            </td>
+
+                            <td>
+                                {{ employee["department"] }}
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    {{ employee["score"] }}%
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {% if employee["category"] == "Excellent" %}
+
+                                    <span class="badge badge-excellent">
+                                        Excellent
+                                    </span>
+
+                                {% elif employee["category"] == "Good" %}
+
+                                    <span class="badge badge-good">
+                                        Good
+                                    </span>
+
+                                {% elif employee["category"] == "Average" %}
+
+                                    <span class="badge badge-average">
+                                        Average
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge badge-danger">
+                                        Needs Improvement
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                style="text-align:center;color:#6b7280;">
+
+                                No employees registered yet.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const searchInput =
+    document.getElementById("employeeSearch");
+
+searchInput.addEventListener("keyup", function() {
+
+    const search =
+        this.value.toLowerCase();
+
+    const rows =
+        document.querySelectorAll("#employeeTable tr");
+
+    rows.forEach(row => {
+
+        const text =
+            row.innerText.toLowerCase();
+
+        row.style.display =
+            text.includes(search) ? "" : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | IntelliPerform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">AI</div>
+
+            <h2>IntelliPerform</h2>
+
+        </div>
+
+
+        <div class="sidebar-menu">
+
+            {% if session["role"] == "employee" %}
+
+            <a class="sidebar-link"
+               href="{{ url_for('employee_dashboard') }}">
+
+                <span>🏠</span>
+                <span>Dashboard</span>
+
+            </a>
+
+            {% else %}
+
+            <a class="sidebar-link"
+               href="{{ url_for('hr_dashboard') }}">
+
+                <span>🏠</span>
+                <span>HR Dashboard</span>
+
+            </a>
+
+            {% endif %}
+
+
+            <a class="sidebar-link active"
+               href="{{ url_for('chatbot_page') }}">
+
+                <span>🤖</span>
+                <span>AI Assistant</span>
+
+            </a>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <a class="sidebar-link logout"
+               href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h3>AI Performance Assistant</h3>
+
+                <span>
+                    Intelligent performance guidance
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="chat-container">
+
+                <div class="chat-card">
+
+
+                    <!-- CHAT HEADER -->
+
+                    <div class="chat-header">
+
+                        <div class="ai-avatar">
+                            🤖
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                IntelliPerform AI
+                            </h3>
+
+                            <p>
+                                Online • Ready to help
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGES -->
+
+                    <div
+                        id="chatMessages"
+                        class="chat-messages"
+                    >
+
+                        <div class="message bot">
+
+                            <div class="message-content">
+
+                                Hello {{ name }}! 👋
+
+                                <br><br>
+
+                                I'm your AI Performance Assistant.
+
+                                <br><br>
+
+                                You can ask me about:
+
+                                <br>
+                                • Your performance score
+                                <br>
+                                • Your strengths
+                                <br>
+                                • Areas to improve
+                                <br>
+                                • Productivity
+                                <br>
+                                • Attendance
+                                <br>
+                                • Performance recommendations
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK QUESTIONS -->
+
+                    <div class="quick-questions">
+
+                        <button
+                            class="quick-question"
+                            onclick="askQuestion('What is my performance?')"
+                        >
+                            📊 My performance
+                        </button>
+
+                        <button
+                            class="quick-question"
+                            onclick="askQuestion('What are my strengths?')"
+                        >
+                            ⭐ My strengths
+                        </button>
+
+                        <button
+                            class="quick-question"
+                            onclick="askQuestion('How can I improve my performance?')"
+                        >
+                            🎯 How can I improve?
+                        </button>
+
+                        <button
+                            class="quick-question"
+                            onclick="askQuestion('What are my weaknesses?')"
+                        >
+                            ⚠️ My weaknesses
+                        </button>
+
+                    </div>
+
+
+                    <!-- INPUT -->
+
+                    <div class="chat-input-area">
+
+                        <input
+                            id="chatInput"
+                            class="chat-input"
+                            type="text"
+                            placeholder="Ask about your performance..."
+                            onkeydown="handleEnter(event)"
+                        >
+
+                        <button
+                            class="send-btn"
+                            onclick="sendMessage()"
+                        >
+                            ➤
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

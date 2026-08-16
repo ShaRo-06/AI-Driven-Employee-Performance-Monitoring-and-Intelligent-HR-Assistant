@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | IntelliPerform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">AI</div>
+
+            <h2>IntelliPerform</h2>
+
+        </div>
+
+        <div class="sidebar-menu">
+
+            <a class="sidebar-link active"
+               href="{{ url_for('employee_dashboard') }}">
+                <span>🏠</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="sidebar-link"
+               href="{{ url_for('chatbot_page') }}">
+                <span>🤖</span>
+                <span>AI Assistant</span>
+            </a>
+
+            <a class="sidebar-link" href="#performance">
+                <span>📊</span>
+                <span>Performance</span>
+            </a>
+
+            <a class="sidebar-link" href="#goals">
+                <span>🎯</span>
+                <span>Goals</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a class="sidebar-link logout"
+               href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h3>Employee Dashboard</h3>
+
+                <span>
+                    Monitor and improve your performance
+                </span>
+
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar">
+                    {{ user["name"][0]|upper }}
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ user["name"] }}
+                    </strong>
+
+                    <span>
+                        {{ user["department"] }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome-box">
+
+                <h1>
+                    Good day, {{ user["name"] }} 👋
+                </h1>
+
+                <p>
+                    Here's an overview of your current
+                    performance and development.
+                </p>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <p>Performance Score</p>
+                            <h2>{{ score }}%</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            📊
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <p>Category</p>
+                            <h2>{{ category }}</h2>
+                        </div>
+
+                        <div class="stat-icon">
+                            ⭐
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <p>Attendance</p>
+
+                            <h2>
+                                {{ performance["attendance"] if performance else 0 }}%
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+                            <p>Quality</p>
+
+                            <h2>
+                                {{ performance["quality"] if performance else 0 }}%
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            💎
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+
+            <div class="content-grid" id="performance">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>Performance Breakdown</h3>
+
+                        <span>
+                            Current metrics
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="performanceChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>Performance Metrics</h3>
+
+                        <span>Detailed view</span>
+
+                    </div>
+
+
+                    {% if performance %}
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Productivity</span>
+                            <strong>{{ performance["productivity"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['productivity'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Attendance</span>
+                            <strong>{{ performance["attendance"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['attendance'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Task Completion</span>
+                            <strong>{{ performance["task_completion"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['task_completion'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Quality</span>
+                            <strong>{{ performance["quality"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['quality'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Teamwork</span>
+                            <strong>{{ performance["teamwork"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['teamwork'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="metric">
+
+                        <div class="metric-header">
+
+                            <span>Communication</span>
+                            <strong>{{ performance["communication"] }}%</strong>
+
+                        </div>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                style="width: {{ performance['communication'] }}%"
+                            ></div>
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- RECOMMENDATIONS -->
+
+            <div class="content-grid">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>🤖 AI Recommendations</h3>
+
+                        <span>Personalized for you</span>
+
+                    </div>
+
+                    {% for recommendation in recommendations %}
+
+                    <div class="recommendation">
+
+                        <div class="recommendation-icon">
+                            💡
+                        </div>
+
+                        <p>
+                            {{ recommendation }}
+                        </p>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- GOALS -->
+
+                <div class="card" id="goals">
+
+                    <div class="card-header">
+
+                        <h3>🎯 My Goals</h3>
+
+                        <span>Development</span>
+
+                    </div>
+
+                    {% if goals %}
+
+                        {% for goal in goals %}
+
+                        <div class="goal">
+
+                            <div class="goal-header">
+
+                                <span>
+                                    {{ goal["title"] }}
+                                </span>
+
+                                <span>
+                                    {{ goal["progress"] }}%
+                                </span>
+
+                            </div>
+
+                            <div class="progress">
+
+                                <div
+                                    class="progress-bar"
+                                    style="width: {{ goal['progress'] }}%"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p style="color:#6b7280;font-size:13px;">
+                            No goals have been assigned yet.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const performanceData = {
+    productivity: {{ performance["productivity"] if performance else 0 }},
+    attendance: {{ performance["attendance"] if performance else 0 }},
+    task_completion: {{ performance["task_completion"] if performance else 0 }},
+    quality: {{ performance["quality"] if performance else 0 }},
+    teamwork: {{ performance["teamwork"] if performance else 0 }},
+    communication: {{ performance["communication"] if performance else 0 }}
+};
+
+const ctx = document.getElementById("performanceChart");
+
+new Chart(ctx, {
+
+    type: "radar",
+
+    data: {
+
+        labels: [
+            "Productivity",
+            "Attendance",
+            "Task Completion",
+            "Quality",
+            "Teamwork",
+            "Communication"
+        ],
+
+        datasets: [{
+
+            label: "Performance",
+
+            data: [
+                performanceData.productivity,
+                performanceData.attendance,
+                performanceData.task_completion,
+                performanceData.quality,
+                performanceData.teamwork,
+                performanceData.communication
+            ],
+
+            borderWidth: 2,
+
+            fill: true
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        scales: {
+
+            r: {
+
+                beginAtZero: true,
+
+                max: 100
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
